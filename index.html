@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baile Funk da Quebrada</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #111;
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #e91e63;
+      padding: 30px 10px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2em;
+    }
+
+    section {
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .info p {
+      margin: 10px 0;
+    }
+
+    .ticket-form input,
+    .ticket-form select,
+    .ticket-form button {
+      width: 90%;
+      max-width: 350px;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .ticket-form input,
+    .ticket-form select {
+      background: #222;
+      color: #fff;
+    }
+
+    .ticket-form input::placeholder,
+    .ticket-form select {
+      color: #aaa;
+    }
+
+    .ticket-form button {
+      background: #e91e63;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .ticket-form button:hover {
+      background: #d81b60;
+    }
+
+    #confirmation {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #00ff00;
+    }
+
+    footer {
+      background: #222;
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+
+    @media (min-width: 600px) {
+      header h1 {
+        font-size: 2.5em;
+      }
+      .ticket-form input,
+      .ticket-form select,
+      .ticket-form button {
+        width: 70%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Baile Funk da Quebrada</h1>
+  </header>
+
+  <section class="info">
+    <h2>Vem pro maior baile da cidade!</h2>
+    <p>📅 Data: 15 de Janeiro de 2026</p>
+    <p>📍 Local: Clube da Zona Sul</p>
+    <p>⏰ Horário: 22h até amanhecer</p>
+    <p>Prepare-se para muita batida, diversão e aquele clima de quebrada!</p>
+  </section>
+
+  <section>
+    <h2>Garanta seu ingresso</h2>
+    <form class="ticket-form" id="ticketForm">
+      <input type="text" id="name" placeholder="Seu nome completo" required>
+      <input type="email" id="email" placeholder="Seu email" required>
+      <select id="ticketType" required>
+        <option value="">Escolha o tipo de ingresso</option>
+        <option value="vip">VIP - R$100</option>
+        <option value="normal">Normal - R$50</option>
+      </select>
+      <button type="submit">Comprar Ingresso</button>
+    </form>
+    <p id="confirmation"></p>
+  </section>
+
+  <footer>
+    © 2025 Baile Funk da Quebrada - Todos os direitos reservados
+  </footer>
+
+  <script>
+    const form = document.getElementById('ticketForm');
+    const confirmation = document.getElementById('confirmation');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const ticketType = document.getElementById('ticketType').value;
+
+      if(name && email && ticketType) {
+        confirmation.textContent = `Obrigado, ${name}! Seu ingresso (${ticketType}) foi reservado. Cheque seu email (${email}) para confirmação do pagamento.`;
+        form.reset();
+      } else {
+        confirmation.textContent = 'Por favor, preencha todos os campos.';
+        confirmation.style.color = '#ff4444';
+      }
+    });
+  </script>
+</body>
+</html>
